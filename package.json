@@ -1,0 +1,22 @@
+{
+  "name": "the-thing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run build && node --env-file-if-exists=.env dist/migrate.js migrate",
+    "db:seed": "npm run build && node --env-file-if-exists=.env dist/migrate.js seed"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}

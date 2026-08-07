@@ -1,0 +1,146 @@
+Overview / Idea
+
+A marina has slips, and customers have vessels. Given a vessel, find the slips that can accommodate it.
+
+Marina
+
+A place where a group of slips are
+
+Slips
+
+Is boat dock area or place to park a vessel
+
+Vessel
+
+Is a aquatic vehicle... boat, ship, etc
+
+Goal...
+
+"find the slips that can accommodate it"
+
+It could be that a marina has a lot of slips, and those slips can be occupied or scheduled for a vessel to dock or park.
+
+Stories
+
+Dockmaster -- role
+I need to assign boats to slips.
+    A boat can only go into a slip if it fits by length, beam, draft, and shore power needs.
+    Slips cannot be double-booked
+
+Front desk -- role
+I need to create transient reservations for visiting boats, see availability for a date range, and put customers on a waitlist if nothing fits.
+
+Marina manager -- role
+We also have seasonal leases, maintenance closures for slips, and different rates for nightly, weekly, and monthly stays.
+
+Accounting
+The system should support invoices, deposits, discounts, taxes, and payment status.
+
+Does a client need to login?
+Marina, yes -- really multi tenant spec
+Customer, not required at this time
+
+The users of the system -- login, logout,
+customer, again no login, but their info is needed
+
+
+-------
+
+Table Scratch
+
+Account Table
+
+# the users of the system
+
+columns
+
+id  uuid
+name varchar(50)
+email varchar(100)
+password varchar(255)
+salt varchar(255)
+created_at datetime
+updated_at datetime
+
+Claim Type Table
+id  uuid
+name varchar(50)
+description varchar(255)
+
+# different claims like an enum
+
+Role / Claim Table
+id  uuid
+account_id uuid
+claim_type_id uuid
+
+# the access level of the user
+
+Session Table
+id  uuid
+account_id uuid
+
+# the user's login session
+
+Client Table
+id  uuid
+name varchar(50)
+email varchar(100)
+phone varchar(20)
+address varchar(255)
+
+# later ideas
+
+Bill Table
+id  uuid
+account_id uuid
+client_id uuid
+date datetime
+amount decimal(10,2)
+
+# the people / companies that require the services of the marina and also we need to bill them
+
+Slips Table
+id  uuid
+name varchar(50)
+amplification decimal(10,2)
+beam decimal(10,2)
+draft decimal(10,2)
+length decimal(10,2)
+shore_power decimal(10,2)
+
+Schedules Table
+id  uuid
+slip_id uuid
+start_date datetime
+end_date datetime
+
+Vessels Table
+id  uuid
+name varchar(50)
+length decimal(10,2)
+beam decimal(10,2)
+draft decimal(10,2)
+shore_power decimal(10,2)
+
+Client_Vessel Table
+id  uuid
+client_id uuid
+vessel_id uuid
+
+Client_Schedules Table
+id  uuid
+schedule_id uuid
+client_id uuid
+
+Schedule Type Table
+# different rates for nightly, weekly, and monthly stay
+id  uuid
+name varchar(50)
+description varchar(255)
+
+Schedule Type Rates Table
+id  uuid
+schedule_type_id uuid
+slip_id uuid
+rate decimal(10,2)
